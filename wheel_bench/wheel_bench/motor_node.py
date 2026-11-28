@@ -116,8 +116,10 @@ class MotorNode(Node):
 
     def publish_status(self, state):
         if state != self.last_state:
-            log = self.get_logger().info if state == 'OK' else self.get_logger().error
-            log(f'État ESP32 : {state}')
+            if state == 'OK':
+                self.get_logger().info(f'État ESP32 : {state}')
+            else:
+                self.get_logger().error(f'État ESP32 : {state}')
             self.last_state = state
         self.status_pub.publish(String(data=state))
 
