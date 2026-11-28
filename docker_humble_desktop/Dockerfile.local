@@ -42,7 +42,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ros-humble-examples-rclcpp-minimal-publisher \
     ros-humble-examples-rclcpp-minimal-subscriber \
     bash-completion build-essential cmake gdb git openssh-client \
-    python3-argcomplete python3-pip vim \
+    python3-argcomplete python3-pip python3-serial vim \
     && rm -rf /var/lib/apt/lists/*
 
 RUN rosdep init || echo "rosdep already initialized"

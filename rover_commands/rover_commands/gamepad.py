@@ -21,9 +21,7 @@ class GamepadNode(Node):
         self.publisher_ = self.create_publisher(Twist, 'input_cmd', 10)
         self.get_logger().info('Gamepad node has been started.')
 
-        # Boucle : on demande une commande, on l'envoie, et on recommence (Ctrl+C pour arrêter)
-        while rclpy.ok():
-            self.cmd_acquisition()
+        
 
     def cmd_acquisition(self):
         command = input("Enter command (w/a/s/d/t/y): ").strip().lower()
